@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+<<<<<<< HEAD
+=======
+/nbproject/
+>>>>>>> f957987f01a6754a8b5d95beda6fa8c8d3a051d2
