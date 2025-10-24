@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Bar</title>
+
+  <!-- CSS global -->
+  <link th:href="@{/css/base.css}" rel="stylesheet" />
+  <!-- CSS específico -->
+  <link th:href="@{/css/index.css}" rel="stylesheet" />
+
+  <!-- JS -->
+  <script th:src="@{/js/validations.js}" defer></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <h1>The Bar</h1>
+    <a th:href="@{/receita-nova}" class="btn-nav">Publicar receita</a>
+  </nav>
+
+  <!-- Seção principal -->
+  <section class="intro-section">
+    <div class="intro-text">
+      <h2>Escolha a bebida de hoje</h2>
+      <p>Explore receitas de drinks, sucos e coquetéis com instruções passo a passo.</p>
+    </div>
+  </section>
+  
+   <!-- Pesquisar receita -->
+    <section class="search-section">
+    <form th:action="@{/}" method="get">
+      <input type="text" name="nome" placeholder="Digite o nome de uma bebida" th:value="${nome}" />
+      <button class="btn" type="submit">Buscar</button>
+    </form>
+  </section>
+
+
+  <!-- Lista de receitas -->
+  <main class="recipes-container">
+    <div th:if="${#lists.isEmpty(receitas)}">
+      <p>Nenhuma receita disponível.</p>
+    </div>
+
+    <div th:each="r : ${receitas}">
+      <a th:href="@{/receita/{id}(id=${r.id})}" class="recipe-link">
+        <div class="recipe-card">
+          <div class="recipe-info">
+            <div class="recipe-header">
+              <h3 th:text="${r.nome}">Nome da receita</h3>
+              <div class="icons">
+                <a th:href="@{/receita/{id}/editar(id=${r.id})}" title="Editar"><i class="fas fa-pen"></i></a>
+                <!-- Para excluir via JS/REST -->
+                <a href="#" th:attr="data-id=${r.id}" class="delete-btn" title="Excluir"><i class="fas fa-trash"></i></a>
+              </div>
+            </div>
+            <p th:text="${r.descricao}">Descrição curta</p>
+          </div>
+        </div>
+      </a>
+    </div>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="site-footer">
+    <p>© 2025 TheBar. Todos os direitos reservados.</p>
+    <div class="footer-links">
+      <a href="#">Termos de Uso</a>
+      <a href="#">Política de Privacidade</a>
+      <a href="#">Cookies</a>
+    </div>
+  </footer>
+</body>
+</html>

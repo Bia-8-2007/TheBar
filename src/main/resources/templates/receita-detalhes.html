@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title th:text="'Ver receita - ' + ${receita.nome}">Ver receita - The Bar</title>
+
+  <link th:href="@{/css/base.css}" rel="stylesheet" />
+  <link th:href="@{/css/receita-detalhes.css}" rel="stylesheet" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Navbar -->
+ <nav class="navbar">
+    <h1>The Bar</h1>
+    <a th:href="@{/}" class="btn-nav">Início</a>
+    <a th:href="@{/receita-nova}" class="btn-nav">Publicar receita</a>
+  </nav>
+  
+  <main class="receita-container">
+    <h2 th:text="${receita.nome}">Nome da receita</h2>
+    <p class="descricao" th:text="${receita.descricao}">Descrição aqui</p>
+
+    <section class="ingredientes">
+      <h4>Ingredientes</h4>
+      <ul>
+        <li th:each="ingrediente : ${#strings.arraySplit(receita.ingredientes, ';')}"
+            th:text="${ingrediente}"></li>
+      </ul>
+    </section>
+
+    <section class="info-section">
+      <h3>Passo a passo:</h3>
+      <p th:text="${receita.instrucoes}">Instruções aqui</p>
+    </section>
+
+   <div class="edit-button-container">
+    <a th:href="@{/receita/{id}/editar(id=${receita.id})}" class="btn-edit">Editar</a>
+    <button type="button" id="btn-excluir" class="btn-excluir" th:data-id="${receita.id}">Excluir</button>
+  </div>
+
+
+    
+  </main>
+  <script th:src="@{/js/receita-detalhes.js}" defer></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editar Receita</title>
+  <link th:href="@{/css/base.css}" rel="stylesheet" />
+  <link th:href="@{/css/receita-nova.css}" rel="stylesheet" />
+</head>
+<body>
+  <nav class="navbar">
+    <h1>The Bar</h1>
+    <a th:href="@{/}" class="btn-nav">Início</a>
+    <a th:href="@{/receita-nova}" class="btn-nav">Publicar receita</a>
+  </nav>
+
+  <div class="container">
+    <h1>Editar receita</h1>
+
+    <!-- Usa receitaDTO no model (controller: adicionar ReceitaDTO com dados da entity) -->
+    <form id="form-receita" th:action="@{/salvar-edicao-receita}" th:object="${receitaDTO}" method="post">
+      <!-- id escondido -->
+      <input type="hidden" th:field="*{id}" />
+
+      <div class="form-group">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" th:field="*{nome}" required minlength="3" />
+      </div>
+
+      <div class="form-group">
+        <label for="descricao">Descrição:</label>
+        <input type="text" id="descricao" th:field="*{descricao}" required />
+      </div>
+
+      <div class="form-group">
+        <label for="novo-ingrediente">Ingredientes:</label>
+        <div class="ingredientes-container">
+          <input type="text" id="novo-ingrediente" placeholder="Digite um ingrediente" />
+          <button type="button" id="btn-add">Adicionar</button>
+        </div>
+
+        <!-- Lista de ingredientes já existentes -->
+        <div id="ingredientes-lista" class="ingredientes-lista"
+             th:data-ingredientes="${receitaDTO.ingredientes}"></div>
+
+        <!-- Campo oculto que envia todos os ingredientes para o back-end -->
+        <input type="hidden" id="ingredientes" name="ingredientes" th:field="*{ingredientes}" />
+     </div>
+
+
+      <div class="form-group">
+        <label for="instrucoes">Passo a passo:</label>
+        <input type="text" id="instrucoes" th:field="*{instrucoes}" required />
+      </div>
+
+      <button type="submit">Editar</button>
+    </form>
+  </div>
+
+  <script th:src="@{/js/validations.js}" defer></script>
+</body>
+</html>
